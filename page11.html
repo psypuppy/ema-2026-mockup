@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMA 2026 - MYSC 성장지원</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 진행률 바 -->
+        <div class="progress-bar">
+            <div class="progress-bar-fill" style="width: 92.3%;"></div>
+        </div>
+
+        <!-- 페이지 인디케이터 -->
+        <div class="page-indicator">
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot active"></div>
+            <div class="page-dot"></div>
+        </div>
+
+        <!-- 페이지 헤더 -->
+        <div class="page-header">
+            <h1>Page 11. MYSC 성장지원</h1>
+            <p>MYSC와 함께하고 싶은 부분을 알려주세요</p>
+        </div>
+
+        <form id="page11-form">
+            <!-- MYSC 투자가 필요한 이유 -->
+            <div class="card">
+                <h3 class="card-title">1. MYSC 투자가 필요한 이유 <span class="required">*</span></h3>
+                <p style="color: var(--gray-500); margin-bottom: 1rem; font-size: 0.9rem;">
+                    왜 MYSC로부터 투자를 받고 싶으신가요?
+                </p>
+
+                <div class="form-group">
+                    <label class="form-label">MYSC 투자의 필요성 <span class="required">*</span></label>
+                    <textarea name="why_mysc" class="form-textarea" data-max-length="1000"
+                        placeholder="MYSC의 투자가 필요한 이유를 설명해주세요.
+
+💡 생각해볼 질문:
+• 왜 임팩트 투자자인 MYSC를 선택하셨나요?
+• MYSC와 함께하면 어떤 시너지가 기대되나요?
+• 자금 외에 MYSC에게 기대하는 것은?" required style="min-height: 200px;"></textarea>
+                </div>
+            </div>
+
+            <!-- MYSC 추가 요청 사항 -->
+            <div class="card">
+                <h3 class="card-title">2. MYSC에 추가 요청 사항</h3>
+                <p style="color: var(--gray-500); margin-bottom: 1rem; font-size: 0.9rem;">
+                    투자 외에 MYSC에 요청하고 싶은 부분을 자유롭게 기술해주세요.
+                </p>
+
+                <div class="form-group">
+                    <label class="form-label">추가 요청 사항</label>
+                    <textarea name="additional_requests" class="form-textarea" data-max-length="800"
+                        placeholder="예시:
+• 자원 연계: 대기업/정부기관 네트워킹
+• 멘토링: 임팩트 측정, 사업 전략 자문
+• 홍보 지원: 미디어 노출, 포트폴리오 소개
+• 후속 투자: 시리즈 A 연계
+• 해외 진출: 글로벌 네트워크 활용" style="min-height: 150px;"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">필요한 네트워킹 분야</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="networking_needs" value="corporate">
+                            <span>대기업/재단 연계</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="networking_needs" value="government">
+                            <span>정부/공공기관 연계</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="networking_needs" value="investor">
+                            <span>후속 투자자 연계</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="networking_needs" value="global">
+                            <span>해외 네트워크 연계</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="networking_needs" value="portfolio">
+                            <span>포트폴리오 기업 간 협업</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="networking_needs" value="expert">
+                            <span>전문가 멘토링</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 임팩트 페이지 안내 -->
+            <div class="card" style="background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 100%);">
+                <h3 class="card-title" style="border-bottom: none; padding-bottom: 0;">
+                    🌟 마지막 단계: 임팩트 (선택)
+                </h3>
+                <p style="color: var(--gray-700); margin: 1rem 0;">
+                    다음 페이지에서는 사업의 <strong>사회적 임팩트</strong>에 대해 작성할 수 있습니다.
+                </p>
+                <p style="color: var(--gray-500); font-size: 0.9rem; margin-bottom: 1rem;">
+                    임팩트 측정은 MYSC의 핵심 가치입니다. 아직 준비되지 않았다면 건너뛰고 나중에 작성하셔도 됩니다.
+                </p>
+
+                <button type="button" class="btn btn-secondary" onclick="openModal('impact-guide-modal')">
+                    임팩트 작성 가이드 보기
+                </button>
+            </div>
+        </form>
+
+        <!-- 네비게이션 버튼 -->
+        <div class="nav-buttons">
+            <button class="btn btn-secondary" onclick="goToPrevPage(11)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                이전
+            </button>
+            <div style="display: flex; gap: 0.5rem;">
+                <button type="button" class="btn btn-secondary" onclick="submitWithoutImpact()">
+                    임팩트 건너뛰고 제출
+                </button>
+                <button class="btn btn-primary" onclick="goToNextPage(11)">
+                    임팩트 작성하기
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 임팩트 가이드 모달 -->
+    <div class="modal-overlay" id="impact-guide-modal">
+        <div class="modal-content">
+            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">
+                🌟 임팩트 작성 가이드
+            </h3>
+
+            <div style="margin-bottom: 1.5rem;">
+                <h4 style="font-weight: 600; margin-bottom: 0.5rem;">변화이론 (Theory of Change)이란?</h4>
+                <p style="color: var(--gray-500); font-size: 0.9rem;">
+                    사업 활동이 어떻게 사회적 변화로 이어지는지 보여주는 논리 모델입니다.
+                </p>
+            </div>
+
+            <div style="background-color: var(--gray-100); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>활동 (Activity)</strong> → 우리가 하는 일</p>
+                <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>산출 (Output)</strong> → 활동의 직접적 결과</p>
+                <p style="font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>변화 (Outcome)</strong> → 고객/수혜자의 변화</p>
+                <p style="font-size: 0.9rem;"><strong>임팩트 (Impact)</strong> → 사회적 변화</p>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <h4 style="font-weight: 600; margin-bottom: 0.5rem;">작성 팁</h4>
+                <ul style="color: var(--gray-500); font-size: 0.9rem; margin-left: 1rem;">
+                    <li>• 구체적인 수치와 지표를 포함해주세요</li>
+                    <li>• Before/After 변화를 명확히 해주세요</li>
+                    <li>• 측정 가능한 목표를 설정해주세요</li>
+                </ul>
+            </div>
+
+            <div style="text-align: right;">
+                <button class="btn btn-primary" onclick="closeModal('impact-guide-modal')">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        function submitWithoutImpact() {
+            if (confirm('임팩트 페이지를 건너뛰고 제출하시겠습니까?\n나중에 수정하여 추가할 수 있습니다.')) {
+                // 제출 처리
+                alert('지원서가 제출되었습니다. 감사합니다!');
+                // 실제로는 서버로 전송
+            }
+        }
+    </script>
+</body>
+</html>

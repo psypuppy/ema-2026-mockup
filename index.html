@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMA 2026 - 스테이지 선택</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 진행률 바 -->
+        <div class="progress-bar">
+            <div class="progress-bar-fill" style="width: 7.7%;"></div>
+        </div>
+
+        <!-- 페이지 인디케이터 -->
+        <div class="page-indicator">
+            <div class="page-dot active"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+        </div>
+
+        <!-- 페이지 헤더 -->
+        <div class="page-header">
+            <h1>EMA 2026 지원서 작성</h1>
+            <p>MYSC 임팩트 투자 지원을 위한 정보를 입력해주세요</p>
+        </div>
+
+        <!-- 메인 카드 -->
+        <div class="card">
+            <h2 class="card-title">투자 스테이지 선택</h2>
+            <p style="color: var(--gray-500); margin-bottom: 1.5rem;">
+                귀사의 현재 단계에 맞는 투자 스테이지를 선택해주세요.
+            </p>
+
+            <form id="stage-form">
+                <input type="hidden" id="selected-stage" name="stage" value="">
+
+                <!-- 스테이지 카드들 -->
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+
+                    <!-- Early Stage -->
+                    <div class="stage-card" data-stage="early" onclick="selectStage('early')">
+                        <h3>
+                            <span style="font-size: 1.5rem;">🌱</span>
+                            Early Stage
+                        </h3>
+                        <p>초기 창업 단계 (Seed ~ Pre-Series A)</p>
+                        <ul style="color: var(--gray-500); font-size: 0.9rem; margin-left: 1.5rem; list-style: disc;">
+                            <li>창업 3년 이내</li>
+                            <li>MVP 또는 초기 제품 보유</li>
+                            <li>초기 고객 확보 단계</li>
+                            <li>투자 규모: 1~5억원</li>
+                        </ul>
+                        <div class="warning-box" style="margin-top: 1rem;">
+                            <strong>💡 Tip:</strong> 창업 스토리와 문제 정의가 중요합니다
+                        </div>
+                    </div>
+
+                    <!-- Scale Stage -->
+                    <div class="stage-card" data-stage="scale" onclick="selectStage('scale')">
+                        <h3>
+                            <span style="font-size: 1.5rem;">🚀</span>
+                            Scale Stage
+                        </h3>
+                        <p>성장 단계 (Series A 이상)</p>
+                        <ul style="color: var(--gray-500); font-size: 0.9rem; margin-left: 1.5rem; list-style: disc;">
+                            <li>창업 3년 이상</li>
+                            <li>검증된 비즈니스 모델</li>
+                            <li>매출 및 고객 기반 확보</li>
+                            <li>투자 규모: 5억원 이상</li>
+                        </ul>
+                        <div class="warning-box" style="margin-top: 1rem;">
+                            <strong>💡 Tip:</strong> 성장 지표와 확장 전략이 중요합니다
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 안내 메시지 -->
+                <div class="alert alert-info" style="margin-top: 1.5rem;">
+                    <strong>📋 작성 안내</strong><br>
+                    • 전체 작성 시간: 약 60~90분 소요<br>
+                    • 중간 저장: 자동 저장되며, 언제든 이어서 작성 가능<br>
+                    • 필수 항목: <span style="color: var(--error-color);">*</span> 표시된 항목은 반드시 입력
+                </div>
+            </form>
+        </div>
+
+        <!-- 네비게이션 버튼 -->
+        <div class="nav-buttons">
+            <div></div> <!-- 왼쪽 빈 공간 -->
+            <button id="next-btn" class="btn btn-primary btn-lg" disabled onclick="goToNextPage(0)">
+                다음으로
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+        </div>
+
+        <!-- 하단 정보 -->
+        <div style="text-align: center; margin-top: 2rem; color: var(--gray-500); font-size: 0.85rem;">
+            <p>문의: MYSC 투자팀 | ema@mysc.co.kr</p>
+            <p style="margin-top: 0.5rem;">© 2026 MYSC. All rights reserved.</p>
+        </div>
+    </div>
+
+    <!-- 데이터 초기화 모달 -->
+    <div class="modal-overlay" id="reset-modal">
+        <div class="modal-content">
+            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem;">데이터 초기화</h3>
+            <p style="color: var(--gray-500); margin-bottom: 1.5rem;">
+                이전에 작성한 데이터가 있습니다. 새로 시작하시겠습니까?
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                <button class="btn btn-secondary" onclick="closeModal('reset-modal')">이어서 작성</button>
+                <button class="btn btn-primary" onclick="clearAllData()">새로 시작</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        // 이전 데이터가 있으면 모달 표시
+        document.addEventListener('DOMContentLoaded', function() {
+            const data = loadFormData();
+
+            // 저장된 스테이지가 있으면 복원
+            if (data.page0 && data.page0.stage) {
+                selectStage(data.page0.stage);
+            }
+
+            // 다른 페이지 데이터가 있으면 안내
+            const hasOtherData = Object.keys(data).some(key => key !== 'page0' && data[key]);
+            if (hasOtherData) {
+                // 선택적: 이전 데이터 존재 안내
+                // openModal('reset-modal');
+            }
+        });
+    </script>
+</body>
+</html>

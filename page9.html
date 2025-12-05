@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMA 2026 - 사업 모델 분석</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 진행률 바 -->
+        <div class="progress-bar">
+            <div class="progress-bar-fill" style="width: 76.9%;"></div>
+        </div>
+
+        <!-- 페이지 인디케이터 -->
+        <div class="page-indicator">
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot active"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+        </div>
+
+        <!-- 페이지 헤더 -->
+        <div class="page-header">
+            <h1>Page 9. 사업 모델 분석</h1>
+            <p>비즈니스 모델과 성장 전략을 설명해주세요</p>
+        </div>
+
+        <form id="page9-form">
+            <!-- 고객 가치 제안 -->
+            <div class="card">
+                <h3 class="card-title">1. 고객 가치 제안</h3>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        고객에게 제공하는 핵심 가치는? <span class="required">*</span>
+                    </label>
+                    <textarea name="value_proposition" class="form-textarea" data-max-length="800"
+                        placeholder="고객이 우리 제품/서비스를 선택하는 이유는?
+기존 대안 대비 어떤 가치를 제공하나요?
+'진통제'인가요 '비타민'인가요?" required style="min-height: 150px;"></textarea>
+                    <p class="form-hint">💡 힌트: 비용 절감, 시간 절약, 새로운 경험, 문제 해결 등</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        고객의 삶이 어떻게 달라지나요? <span class="required">*</span>
+                    </label>
+                    <textarea name="customer_outcome" class="form-textarea" data-max-length="600"
+                        placeholder="서비스 이용 전과 후, 고객의 삶에 어떤 변화가 생기나요?
+구체적인 변화를 측정할 수 있나요?" required style="min-height: 120px;"></textarea>
+                    <p class="form-hint">💡 힌트: Before/After 변화, 정량적 개선 효과</p>
+                </div>
+            </div>
+
+            <!-- 핵심 자원 & 프로세스 -->
+            <div class="card">
+                <h3 class="card-title">2. 핵심 자원 & 프로세스</h3>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        핵심 자원 <span class="required">*</span>
+                    </label>
+                    <textarea name="key_resources" class="form-textarea" data-max-length="600"
+                        placeholder="가치 창출에 필요한 핵심 자원은?
+핵심 인력, 기술, 데이터, 파트너십 등" required style="min-height: 120px;"></textarea>
+                    <p class="form-hint">💡 힌트: 기술, 인력, 데이터, 네트워크, 특허 등</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        핵심 프로세스 <span class="required">*</span>
+                    </label>
+                    <textarea name="key_processes" class="form-textarea" data-max-length="600"
+                        placeholder="가치를 전달하는 핵심 프로세스는?
+운영상의 차별화 요소는?" required style="min-height: 120px;"></textarea>
+                    <p class="form-hint">💡 힌트: 생산, 마케팅, 서비스 전달, 고객 관리 등</p>
+                </div>
+            </div>
+
+            <!-- 수익 모델 -->
+            <div class="card">
+                <h3 class="card-title">3. 수익 모델</h3>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        수익 구조 <span class="required">*</span>
+                    </label>
+                    <textarea name="revenue_model" class="form-textarea" data-max-length="800"
+                        placeholder="어떻게 돈을 버나요?
+주요 수익원은 무엇인가요?
+수익 모델의 확장 가능성은?" required style="min-height: 150px;"></textarea>
+                    <p class="form-hint">💡 힌트: 구독, 거래 수수료, 광고, 라이선스, 제품 판매 등</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        단위 경제학 (Unit Economics)
+                    </label>
+                    <textarea name="unit_economics" class="form-textarea" data-max-length="600"
+                        placeholder="고객 1명당 수익 구조는?
+고객 획득 비용(CAC)과 생애가치(LTV)는?
+수익성 개선 계획은?" style="min-height: 120px;"></textarea>
+                    <p class="form-hint">💡 힌트: CAC, LTV, Payback Period, 마진율 등</p>
+                </div>
+            </div>
+
+            <!-- 향후 전략 -->
+            <div class="card">
+                <h3 class="card-title">4. 향후 전략 및 계획</h3>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        1년 후 가장 중요한 목표는? <span class="required">*</span>
+                    </label>
+                    <textarea name="one_year_goal" class="form-textarea" data-max-length="600"
+                        placeholder="1년 후 달성하고자 하는 핵심 목표는?
+그 목표가 중요한 이유는?
+목표 달성을 어떻게 측정할 건가요?" required style="min-height: 120px;"></textarea>
+                    <p class="form-hint">💡 힌트: 매출, 사용자 수, 시장 점유율, 제품 출시 등</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        성장 전략 <span class="required">*</span>
+                    </label>
+                    <textarea name="growth_strategy" class="form-textarea" data-max-length="800"
+                        placeholder="어떻게 성장할 계획인가요?
+시장 확대 전략은?
+제품/서비스 확장 계획은?" required style="min-height: 150px;"></textarea>
+                    <p class="form-hint">💡 힌트: 고객 세그먼트 확대, 지역 확장, 제품 라인 확장 등</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        이게 되려면 어떤 조건이 갖춰져야 하나요? <span class="required">*</span>
+                    </label>
+                    <textarea name="assumptions" class="form-textarea" data-max-length="600"
+                        placeholder="성공을 위한 핵심 가정은?
+어떤 조건이 충족되어야 하나요?
+가장 큰 리스크는 무엇인가요?" required style="min-height: 120px;"></textarea>
+                    <p class="form-hint">💡 힌트: 시장 가정, 기술 가정, 팀 역량, 외부 환경 등</p>
+                </div>
+            </div>
+
+            <!-- SDG 선택 -->
+            <div class="card">
+                <h3 class="card-title">5. 지속가능발전목표 (SDGs) 연계</h3>
+                <p style="color: var(--gray-500); margin-bottom: 1rem; font-size: 0.9rem;">
+                    사업이 기여하는 SDG를 선택해주세요 (복수 선택 가능)
+                </p>
+
+                <input type="hidden" id="selected-sdgs" name="sdgs" value="">
+
+                <div class="sdg-grid">
+                    <div class="sdg-item" data-value="1" onclick="toggleSDG(this)" style="background-color: #E5243B;">1</div>
+                    <div class="sdg-item" data-value="2" onclick="toggleSDG(this)" style="background-color: #DDA63A;">2</div>
+                    <div class="sdg-item" data-value="3" onclick="toggleSDG(this)" style="background-color: #4C9F38;">3</div>
+                    <div class="sdg-item" data-value="4" onclick="toggleSDG(this)" style="background-color: #C5192D;">4</div>
+                    <div class="sdg-item" data-value="5" onclick="toggleSDG(this)" style="background-color: #FF3A21;">5</div>
+                    <div class="sdg-item" data-value="6" onclick="toggleSDG(this)" style="background-color: #26BDE2;">6</div>
+                    <div class="sdg-item" data-value="7" onclick="toggleSDG(this)" style="background-color: #FCC30B;">7</div>
+                    <div class="sdg-item" data-value="8" onclick="toggleSDG(this)" style="background-color: #A21942;">8</div>
+                    <div class="sdg-item" data-value="9" onclick="toggleSDG(this)" style="background-color: #FD6925;">9</div>
+                    <div class="sdg-item" data-value="10" onclick="toggleSDG(this)" style="background-color: #DD1367;">10</div>
+                    <div class="sdg-item" data-value="11" onclick="toggleSDG(this)" style="background-color: #FD9D24;">11</div>
+                    <div class="sdg-item" data-value="12" onclick="toggleSDG(this)" style="background-color: #BF8B2E;">12</div>
+                    <div class="sdg-item" data-value="13" onclick="toggleSDG(this)" style="background-color: #3F7E44;">13</div>
+                    <div class="sdg-item" data-value="14" onclick="toggleSDG(this)" style="background-color: #0A97D9;">14</div>
+                    <div class="sdg-item" data-value="15" onclick="toggleSDG(this)" style="background-color: #56C02B;">15</div>
+                    <div class="sdg-item" data-value="16" onclick="toggleSDG(this)" style="background-color: #00689D;">16</div>
+                    <div class="sdg-item" data-value="17" onclick="toggleSDG(this)" style="background-color: #19486A;">17</div>
+                </div>
+
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label class="form-label">SDG 연계 설명</label>
+                    <textarea name="sdg_description" class="form-textarea" data-max-length="400"
+                        placeholder="선택한 SDG와 사업의 연관성을 설명해주세요" style="min-height: 100px;"></textarea>
+                </div>
+            </div>
+        </form>
+
+        <!-- 네비게이션 버튼 -->
+        <div class="nav-buttons">
+            <button class="btn btn-secondary" onclick="goToPrevPage(9)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                이전
+            </button>
+            <button class="btn btn-primary" onclick="goToNextPage(9)">
+                다음
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        // SDG 선택 상태 복원
+        document.addEventListener('DOMContentLoaded', function() {
+            const data = loadFormData();
+            if (data.page9 && data.page9.sdgs) {
+                const selectedSDGs = data.page9.sdgs.split(',');
+                selectedSDGs.forEach(value => {
+                    const item = document.querySelector(`.sdg-item[data-value="${value}"]`);
+                    if (item) item.classList.add('selected');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMA 2026 - 창업 스토리</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 진행률 바 -->
+        <div class="progress-bar">
+            <div class="progress-bar-fill" style="width: 61.5%;"></div>
+        </div>
+
+        <!-- 페이지 인디케이터 -->
+        <div class="page-indicator">
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot active"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+        </div>
+
+        <!-- 페이지 헤더 -->
+        <div class="page-header">
+            <h1>Page 7. 창업 스토리</h1>
+            <p>창업 동기와 배경에 대해 알려주세요</p>
+        </div>
+
+        <form id="page7-form">
+            <!-- 창업 동기 -->
+            <div class="card">
+                <h3 class="card-title">1. 창업 동기</h3>
+                <p style="color: var(--gray-500); margin-bottom: 1rem; font-size: 0.9rem;">
+                    이 사업을 시작하게 된 계기와 동기를 자유롭게 작성해주세요.
+                </p>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        왜 이 문제를 해결하려고 하시나요? <span class="required">*</span>
+                    </label>
+                    <textarea name="founding_motivation" class="form-textarea" data-max-length="1000"
+                        placeholder="어떤 경험이나 상황에서 이 문제를 인식하게 되었나요?
+직접 겪은 문제인가요, 아니면 주변에서 관찰한 문제인가요?
+이 문제가 중요하다고 확신하게 된 결정적 순간이 있었나요?" required style="min-height: 200px;"></textarea>
+                    <p class="form-hint">💡 힌트: 개인적 경험, 업계 경력, 사회적 문제 인식 등</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        왜 지금 해결 가능해졌나요? <span class="required">*</span>
+                    </label>
+                    <textarea name="why_now" class="form-textarea" data-max-length="800"
+                        placeholder="이전에는 왜 해결되지 않았나요?
+기술적/사회적/정책적으로 무엇이 변화했나요?
+지금 시작하기에 좋은 타이밍인 이유는?" required style="min-height: 150px;"></textarea>
+                    <p class="form-hint">💡 힌트: 기술 발전, 시장 변화, 규제 완화, 사회적 인식 변화 등</p>
+                </div>
+            </div>
+
+            <!-- 창업 배경 -->
+            <div class="card">
+                <h3 class="card-title">2. 창업 배경</h3>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        이 팀이 이 문제를 풀기에 적합한 이유는? <span class="required">*</span>
+                    </label>
+                    <textarea name="team_fit" class="form-textarea" data-max-length="800"
+                        placeholder="팀이 가진 고유한 강점은 무엇인가요?
+이 분야에서의 경험이나 전문성은?
+경쟁자 대비 팀의 차별화된 역량은?" required style="min-height: 150px;"></textarea>
+                    <p class="form-hint">💡 힌트: 업계 경험, 기술 역량, 도메인 전문성, 네트워크 등</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        창업 전에 시도했던 것들과 배운 점 <span class="required">*</span>
+                    </label>
+                    <textarea name="past_learnings" class="form-textarea" data-max-length="800"
+                        placeholder="창업 전에 어떤 시도나 실험을 했나요?
+그 과정에서 무엇을 배웠나요?
+실패했다면 그 이유는 무엇이었나요?" required style="min-height: 150px;"></textarea>
+                    <p class="form-hint">💡 힌트: 사이드 프로젝트, 시장 조사, 프로토타입, 피벗 경험 등</p>
+                </div>
+            </div>
+
+            <!-- 문제 정의 -->
+            <div class="card">
+                <h3 class="card-title">3. 문제 정의</h3>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        해결하려는 문제를 한 문장으로 정의하면? <span class="required">*</span>
+                    </label>
+                    <input type="text" name="problem_statement" class="form-input"
+                        placeholder="예: '시각장애인의 70%가 일상적인 이동에서 불편을 겪고 있다'" required>
+                    <p class="form-hint">구체적인 고객군과 문제 상황을 포함해주세요</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        이 문제가 왜 중요한가요? <span class="required">*</span>
+                    </label>
+                    <textarea name="problem_importance" class="form-textarea" data-max-length="600"
+                        placeholder="이 문제로 인해 고객이 겪는 고통은?
+해결되지 않으면 어떤 결과가 생기나요?
+사회적으로 왜 해결이 필요한가요?" required style="min-height: 120px;"></textarea>
+                    <p class="form-hint">💡 힌트: 고객의 Pain Point, 사회적 비용, 대안 부재의 문제 등</p>
+                </div>
+            </div>
+        </form>
+
+        <!-- 네비게이션 버튼 -->
+        <div class="nav-buttons">
+            <button class="btn btn-secondary" onclick="goToPrevPage(7)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                이전
+            </button>
+            <button class="btn btn-primary" onclick="goToNextPage(7)">
+                다음
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

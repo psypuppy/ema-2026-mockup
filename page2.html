@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMA 2026 - 연혁</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 진행률 바 -->
+        <div class="progress-bar">
+            <div class="progress-bar-fill" style="width: 23.1%;"></div>
+        </div>
+
+        <!-- 페이지 인디케이터 -->
+        <div class="page-indicator">
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot active"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+        </div>
+
+        <!-- 페이지 헤더 -->
+        <div class="page-header">
+            <h1>Page 2. 연혁</h1>
+            <p>기업의 주요 연혁을 입력해주세요</p>
+        </div>
+
+        <form id="page2-form">
+            <div class="card">
+                <h3 class="card-title">기업 연혁</h3>
+                <p style="color: var(--gray-500); margin-bottom: 1rem; font-size: 0.9rem;">
+                    설립일부터 현재까지 주요 사건을 시간순으로 입력해주세요. (최대 15개)
+                </p>
+
+                <table class="data-table" id="history-table" data-max-rows="15">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">순번</th>
+                            <th style="width: 150px;">연월 <span class="required">*</span></th>
+                            <th>주요 사항 <span class="required">*</span></th>
+                            <th style="width: 60px;">삭제</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="row-index" style="text-align: center;">1</td>
+                            <td>
+                                <input type="month" name="history[0][date]" class="form-input" required>
+                            </td>
+                            <td>
+                                <input type="text" name="history[0][event]" class="form-input" placeholder="예: 법인 설립" required>
+                            </td>
+                            <td style="text-align: center;">
+                                <button type="button" class="file-preview-remove" onclick="removeTableRow(this)">×</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <button type="button" class="add-row-btn" onclick="addHistoryRow()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    연혁 추가
+                </button>
+            </div>
+
+            <!-- 예시 안내 -->
+            <div class="card">
+                <h3 class="card-title">작성 예시</h3>
+                <div style="background-color: var(--gray-100); padding: 1rem; border-radius: 8px; font-size: 0.9rem;">
+                    <table style="width: 100%;">
+                        <tr style="border-bottom: 1px solid var(--gray-200);">
+                            <td style="padding: 0.5rem; width: 120px; color: var(--gray-500);">2020.07</td>
+                            <td style="padding: 0.5rem;">법인 설립</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--gray-200);">
+                            <td style="padding: 0.5rem; color: var(--gray-500);">2021.03</td>
+                            <td style="padding: 0.5rem;">시드 투자 유치 (5억원)</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--gray-200);">
+                            <td style="padding: 0.5rem; color: var(--gray-500);">2021.08</td>
+                            <td style="padding: 0.5rem;">베타 서비스 출시</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid var(--gray-200);">
+                            <td style="padding: 0.5rem; color: var(--gray-500);">2022.02</td>
+                            <td style="padding: 0.5rem;">정식 서비스 런칭</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 0.5rem; color: var(--gray-500);">2023.06</td>
+                            <td style="padding: 0.5rem;">월 매출 1억 달성</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </form>
+
+        <!-- 네비게이션 버튼 -->
+        <div class="nav-buttons">
+            <button class="btn btn-secondary" onclick="goToPrevPage(2)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                이전
+            </button>
+            <button class="btn btn-primary" onclick="goToNextPage(2)">
+                다음
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        function addHistoryRow() {
+            const template = `
+                <td class="row-index" style="text-align: center;">{index}</td>
+                <td>
+                    <input type="month" name="history[{index}][date]" class="form-input" required>
+                </td>
+                <td>
+                    <input type="text" name="history[{index}][event]" class="form-input" placeholder="주요 사항 입력" required>
+                </td>
+                <td style="text-align: center;">
+                    <button type="button" class="file-preview-remove" onclick="removeTableRow(this)">×</button>
+                </td>
+            `;
+            addTableRow('history-table', template);
+        }
+    </script>
+</body>
+</html>

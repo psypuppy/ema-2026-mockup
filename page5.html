@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMA 2026 - 재무현황</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 진행률 바 -->
+        <div class="progress-bar">
+            <div class="progress-bar-fill" style="width: 46.2%;"></div>
+        </div>
+
+        <!-- 페이지 인디케이터 -->
+        <div class="page-indicator">
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot active"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+        </div>
+
+        <!-- 페이지 헤더 -->
+        <div class="page-header">
+            <h1>Page 5. 재무현황</h1>
+            <p>최근 3개년 재무 정보를 입력해주세요</p>
+        </div>
+
+        <form id="page5-form">
+            <!-- 요약 재무상태표 -->
+            <div class="card">
+                <h3 class="card-title">1. 요약 재무상태표</h3>
+                <p style="color: var(--gray-500); margin-bottom: 1rem; font-size: 0.9rem;">
+                    최근 3개년 재무상태표 정보를 입력해주세요. (단위: 원)
+                </p>
+
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 150px;">구분</th>
+                                <th>2022년</th>
+                                <th>2023년</th>
+                                <th>2024년</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight: 500;">유동자산</td>
+                                <td><input type="text" name="bs_current_assets_2022" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="bs_current_assets_2023" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="bs_current_assets_2024" class="form-input number-input" placeholder="0"></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 500;">비유동자산</td>
+                                <td><input type="text" name="bs_noncurrent_assets_2022" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="bs_noncurrent_assets_2023" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="bs_noncurrent_assets_2024" class="form-input number-input" placeholder="0"></td>
+                            </tr>
+                            <tr style="background-color: var(--gray-100);">
+                                <td style="font-weight: 600;">자산총계</td>
+                                <td><input type="text" name="bs_total_assets_2022" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                                <td><input type="text" name="bs_total_assets_2023" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                                <td><input type="text" name="bs_total_assets_2024" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 500;">유동부채</td>
+                                <td><input type="text" name="bs_current_liabilities_2022" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="bs_current_liabilities_2023" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="bs_current_liabilities_2024" class="form-input number-input" placeholder="0"></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 500;">비유동부채</td>
+                                <td><input type="text" name="bs_noncurrent_liabilities_2022" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="bs_noncurrent_liabilities_2023" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="bs_noncurrent_liabilities_2024" class="form-input number-input" placeholder="0"></td>
+                            </tr>
+                            <tr style="background-color: var(--gray-100);">
+                                <td style="font-weight: 600;">부채총계</td>
+                                <td><input type="text" name="bs_total_liabilities_2022" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                                <td><input type="text" name="bs_total_liabilities_2023" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                                <td><input type="text" name="bs_total_liabilities_2024" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                            </tr>
+                            <tr style="background-color: #dbeafe;">
+                                <td style="font-weight: 600;">자본총계</td>
+                                <td><input type="text" name="bs_total_equity_2022" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                                <td><input type="text" name="bs_total_equity_2023" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                                <td><input type="text" name="bs_total_equity_2024" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 요약 손익계산서 -->
+            <div class="card">
+                <h3 class="card-title">2. 요약 손익계산서</h3>
+                <p style="color: var(--gray-500); margin-bottom: 1rem; font-size: 0.9rem;">
+                    최근 3개년 손익계산서 정보를 입력해주세요. (단위: 원)
+                </p>
+
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 150px;">구분</th>
+                                <th>2022년</th>
+                                <th>2023년</th>
+                                <th>2024년</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight: 500;">매출액</td>
+                                <td><input type="text" name="is_revenue_2022" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="is_revenue_2023" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="is_revenue_2024" class="form-input number-input" placeholder="0"></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 500;">매출원가</td>
+                                <td><input type="text" name="is_cogs_2022" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="is_cogs_2023" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="is_cogs_2024" class="form-input number-input" placeholder="0"></td>
+                            </tr>
+                            <tr style="background-color: var(--gray-100);">
+                                <td style="font-weight: 600;">매출총이익</td>
+                                <td><input type="text" name="is_gross_profit_2022" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                                <td><input type="text" name="is_gross_profit_2023" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                                <td><input type="text" name="is_gross_profit_2024" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 500;">판관비</td>
+                                <td><input type="text" name="is_sga_2022" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="is_sga_2023" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="is_sga_2024" class="form-input number-input" placeholder="0"></td>
+                            </tr>
+                            <tr style="background-color: var(--gray-100);">
+                                <td style="font-weight: 600;">영업이익</td>
+                                <td><input type="text" name="is_operating_income_2022" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                                <td><input type="text" name="is_operating_income_2023" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                                <td><input type="text" name="is_operating_income_2024" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 500;">영업외손익</td>
+                                <td><input type="text" name="is_non_operating_2022" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="is_non_operating_2023" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="is_non_operating_2024" class="form-input number-input" placeholder="0"></td>
+                            </tr>
+                            <tr style="background-color: #dbeafe;">
+                                <td style="font-weight: 600;">당기순이익</td>
+                                <td><input type="text" name="is_net_income_2022" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                                <td><input type="text" name="is_net_income_2023" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                                <td><input type="text" name="is_net_income_2024" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 재무 관련 비고 -->
+            <div class="card">
+                <h3 class="card-title">3. 재무 관련 특이사항 (선택)</h3>
+
+                <div class="form-group">
+                    <label class="form-label">재무 관련 특이사항</label>
+                    <textarea name="financial_notes" class="form-textarea" data-max-length="500"
+                        placeholder="재무제표에 대한 추가 설명이나 특이사항이 있으면 입력해주세요.
+예: 2023년 R&D 비용 증가로 일시적 적자 발생" style="min-height: 100px;"></textarea>
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>💡 안내</strong><br>
+                    • 결산서류(재무제표)는 Page 1에서 파일로 제출해주세요<br>
+                    • 신설법인의 경우 해당 연도만 입력해주세요<br>
+                    • 음수(손실)는 마이너스(-)를 붙여서 입력해주세요
+                </div>
+            </div>
+        </form>
+
+        <!-- 네비게이션 버튼 -->
+        <div class="nav-buttons">
+            <button class="btn btn-secondary" onclick="goToPrevPage(5)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                이전
+            </button>
+            <button class="btn btn-primary" onclick="goToNextPage(5)">
+                다음
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

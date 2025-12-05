@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMA 2026 - 손익 추정</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 진행률 바 -->
+        <div class="progress-bar">
+            <div class="progress-bar-fill" style="width: 53.8%;"></div>
+        </div>
+
+        <!-- 페이지 인디케이터 -->
+        <div class="page-indicator">
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot active"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+        </div>
+
+        <!-- 페이지 헤더 -->
+        <div class="page-header">
+            <h1>Page 6. 손익 추정</h1>
+            <p>향후 6개년 손익 추정 정보를 입력해주세요</p>
+        </div>
+
+        <form id="page6-form">
+            <!-- 손익 추정 테이블 -->
+            <div class="card">
+                <h3 class="card-title">1. 손익 추정 (2025~2030년)</h3>
+                <p style="color: var(--gray-500); margin-bottom: 1rem; font-size: 0.9rem;">
+                    향후 예상 손익을 입력해주세요. (단위: 백만원)
+                </p>
+
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 120px;">구분</th>
+                                <th>2025E</th>
+                                <th>2026E</th>
+                                <th>2027E</th>
+                                <th>2028E</th>
+                                <th>2029E</th>
+                                <th>2030E</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight: 500;">매출액</td>
+                                <td><input type="text" name="proj_revenue_2025" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="proj_revenue_2026" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="proj_revenue_2027" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="proj_revenue_2028" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="proj_revenue_2029" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="proj_revenue_2030" class="form-input number-input" placeholder="0"></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 500;">매출원가</td>
+                                <td><input type="text" name="proj_cogs_2025" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="proj_cogs_2026" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="proj_cogs_2027" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="proj_cogs_2028" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="proj_cogs_2029" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="proj_cogs_2030" class="form-input number-input" placeholder="0"></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 500;">판관비</td>
+                                <td><input type="text" name="proj_sga_2025" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="proj_sga_2026" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="proj_sga_2027" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="proj_sga_2028" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="proj_sga_2029" class="form-input number-input" placeholder="0"></td>
+                                <td><input type="text" name="proj_sga_2030" class="form-input number-input" placeholder="0"></td>
+                            </tr>
+                            <tr style="background-color: var(--gray-100);">
+                                <td style="font-weight: 600;">영업이익</td>
+                                <td><input type="text" name="proj_operating_2025" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                                <td><input type="text" name="proj_operating_2026" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                                <td><input type="text" name="proj_operating_2027" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                                <td><input type="text" name="proj_operating_2028" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                                <td><input type="text" name="proj_operating_2029" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                                <td><input type="text" name="proj_operating_2030" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                            </tr>
+                            <tr style="background-color: #dbeafe;">
+                                <td style="font-weight: 600;">당기순이익</td>
+                                <td><input type="text" name="proj_net_income_2025" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                                <td><input type="text" name="proj_net_income_2026" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                                <td><input type="text" name="proj_net_income_2027" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                                <td><input type="text" name="proj_net_income_2028" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                                <td><input type="text" name="proj_net_income_2029" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                                <td><input type="text" name="proj_net_income_2030" class="form-input number-input" placeholder="0" style="font-weight: 600;"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="form-hint" style="margin-top: 0.5rem;">
+                    * E = Estimated (추정치)
+                </p>
+            </div>
+
+            <!-- 손익 추정 주요 가정 -->
+            <div class="card">
+                <h3 class="card-title">2. 손익 추정 주요 가정 <span class="required">*</span></h3>
+                <p style="color: var(--gray-500); margin-bottom: 1rem; font-size: 0.9rem;">
+                    손익 추정의 신뢰성 있는 가정에 대해 기술해주세요.
+                </p>
+
+                <div class="form-group">
+                    <label class="form-label">매출 성장 가정 <span class="required">*</span></label>
+                    <textarea name="revenue_assumptions" class="form-textarea" data-max-length="800"
+                        placeholder="예시:
+- 23년 추정 매출액 10억원으로 국내/해외 매출 비중 60:40
+- 연평균 성장률(CAGR) 50% 가정
+- 주요 성장 드라이버: 신규 고객 확보, 객단가 상승" required style="min-height: 150px;"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">영업이익 가정</label>
+                    <textarea name="profit_assumptions" class="form-textarea" data-max-length="600"
+                        placeholder="예시:
+- 판관비는 매출액 대비 20%로 책정
+- D2C 채널 확대로 광고비 절감 예상
+- 2027년 BEP 달성 목표" style="min-height: 120px;"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">채널/품목별 매출 세부 계획 (선택)</label>
+                    <textarea name="channel_breakdown" class="form-textarea" data-max-length="600"
+                        placeholder="예시:
+- 유통 채널별: B2B 40%, D2C 35%, 오프라인 25%
+- 품목별: A제품 50%, B서비스 30%, C제품 20%" style="min-height: 120px;"></textarea>
+                </div>
+            </div>
+
+            <!-- 추가 재무 계획 -->
+            <div class="card">
+                <h3 class="card-title">3. 추가 재무 계획 (선택)</h3>
+
+                <div class="form-group">
+                    <label class="form-label">자금 사용 계획</label>
+                    <textarea name="fund_usage_plan" class="form-textarea" data-max-length="500"
+                        placeholder="투자금을 어떻게 사용할 계획인가요?
+예: R&D 40%, 마케팅 30%, 인건비 20%, 운영비 10%" style="min-height: 100px;"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">손익분기점(BEP) 달성 시기</label>
+                    <input type="text" name="bep_timeline" class="form-input" placeholder="예: 2027년 상반기">
+                </div>
+
+                <div class="alert alert-info">
+                    <strong>💡 안내</strong><br>
+                    • 상세 Excel 파일이 있으면 Page 1에서 함께 업로드해주세요<br>
+                    • 가정은 최대한 구체적이고 논리적으로 작성해주세요<br>
+                    • 보수적/중립적/낙관적 시나리오가 있으면 중립적 기준으로 작성해주세요
+                </div>
+            </div>
+        </form>
+
+        <!-- 네비게이션 버튼 -->
+        <div class="nav-buttons">
+            <button class="btn btn-secondary" onclick="goToPrevPage(6)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                이전
+            </button>
+            <button class="btn btn-primary" onclick="goToNextPage(6)">
+                다음
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

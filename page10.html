@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMA 2026 - 투자 조건</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 진행률 바 -->
+        <div class="progress-bar">
+            <div class="progress-bar-fill" style="width: 84.6%;"></div>
+        </div>
+
+        <!-- 페이지 인디케이터 -->
+        <div class="page-indicator">
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot active"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+        </div>
+
+        <!-- 페이지 헤더 -->
+        <div class="page-header">
+            <h1>Page 10. 투자 조건</h1>
+            <p>희망하는 투자 조건을 입력해주세요 (선택사항)</p>
+        </div>
+
+        <form id="page10-form">
+            <div class="alert alert-info" style="margin-bottom: 1.5rem;">
+                <strong>📋 안내</strong><br>
+                이 페이지의 모든 항목은 선택사항입니다. 아직 결정되지 않은 항목은 비워두셔도 됩니다.<br>
+                투자 조건은 추후 협의를 통해 조정될 수 있습니다.
+            </div>
+
+            <!-- 투자 요청 금액 -->
+            <div class="card">
+                <h3 class="card-title">1. 투자 요청 금액</h3>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label">희망 투자금액</label>
+                        <input type="text" name="investment_amount" class="form-input number-input" placeholder="예: 500,000,000">
+                        <p class="form-hint">단위: 원</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">투자 형태</label>
+                        <select name="investment_type" class="form-select">
+                            <option value="">선택하세요</option>
+                            <option value="common">보통주</option>
+                            <option value="preferred">우선주 (상환전환우선주 등)</option>
+                            <option value="convertible">전환사채 (CB)</option>
+                            <option value="safe">SAFE</option>
+                            <option value="other">기타</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 기업가치 -->
+            <div class="card">
+                <h3 class="card-title">2. 기업가치 (Valuation)</h3>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label">투자 전 기업가치 (Pre-money)</label>
+                        <input type="text" name="pre_money_valuation" class="form-input number-input" placeholder="예: 5,000,000,000">
+                        <p class="form-hint">단위: 원</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">투자 후 기업가치 (Post-money)</label>
+                        <input type="text" name="post_money_valuation" class="form-input number-input" placeholder="예: 5,500,000,000">
+                        <p class="form-hint">단위: 원 (자동계산: Pre + 투자금액)</p>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label">투자 단가 (주당 가격)</label>
+                        <input type="text" name="price_per_share" class="form-input number-input" placeholder="예: 10,000">
+                        <p class="form-hint">단위: 원</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">발행 주식수</label>
+                        <input type="text" name="shares_issued" class="form-input number-input" placeholder="예: 50,000">
+                        <p class="form-hint">주</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">예상 지분율</label>
+                    <input type="text" name="equity_percentage" class="form-input" placeholder="예: 9.1%">
+                </div>
+            </div>
+
+            <!-- 투자 일정 -->
+            <div class="card">
+                <h3 class="card-title">3. 투자 일정</h3>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label">희망 투자 시기</label>
+                        <input type="month" name="expected_investment_date" class="form-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">자금 필요 시기</label>
+                        <input type="month" name="fund_needed_date" class="form-input">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 기타 조건 -->
+            <div class="card">
+                <h3 class="card-title">4. 기타 조건</h3>
+
+                <div class="form-group">
+                    <label class="form-label">기존 투자 라운드와의 관계</label>
+                    <select name="round_relation" class="form-select">
+                        <option value="">선택하세요</option>
+                        <option value="new_round">신규 라운드</option>
+                        <option value="bridge">브릿지 투자</option>
+                        <option value="follow_on">후속 투자 (기존 라운드 참여)</option>
+                        <option value="extension">기존 라운드 연장</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">추가 요청 사항</label>
+                    <textarea name="additional_terms" class="form-textarea" data-max-length="500"
+                        placeholder="투자 조건 관련 추가 요청사항이 있으면 입력해주세요.
+예: 이사회 참여, 후속 투자 권리 등" style="min-height: 100px;"></textarea>
+                </div>
+            </div>
+
+            <!-- Valuation 근거 -->
+            <div class="card">
+                <h3 class="card-title">5. Valuation 산정 근거 (선택)</h3>
+
+                <div class="form-group">
+                    <label class="form-label">기업가치 산정 근거</label>
+                    <textarea name="valuation_basis" class="form-textarea" data-max-length="600"
+                        placeholder="기업가치를 어떻게 산정했는지 설명해주세요.
+예:
+- 유사 기업 거래 사례 참조
+- 매출 멀티플 적용 (업종 평균 5x)
+- 최근 투자 라운드 기준" style="min-height: 120px;"></textarea>
+                </div>
+            </div>
+        </form>
+
+        <!-- 네비게이션 버튼 -->
+        <div class="nav-buttons">
+            <button class="btn btn-secondary" onclick="goToPrevPage(10)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                이전
+            </button>
+            <button class="btn btn-primary" onclick="goToNextPage(10)">
+                다음
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

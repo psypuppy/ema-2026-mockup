@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMA 2026 - 조직 및 핵심 구성원</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 진행률 바 -->
+        <div class="progress-bar">
+            <div class="progress-bar-fill" style="width: 38.5%;"></div>
+        </div>
+
+        <!-- 페이지 인디케이터 -->
+        <div class="page-indicator">
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot active"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+            <div class="page-dot"></div>
+        </div>
+
+        <!-- 페이지 헤더 -->
+        <div class="page-header">
+            <h1>Page 4. 조직 및 핵심 구성원</h1>
+            <p>경영진 및 핵심 인력 정보를 입력해주세요</p>
+        </div>
+
+        <form id="page4-form">
+            <!-- 경영진 및 핵심 구성원 -->
+            <div class="card">
+                <h3 class="card-title">1. 경영진 및 핵심 구성원</h3>
+                <p style="color: var(--gray-500); margin-bottom: 1rem; font-size: 0.9rem;">
+                    대표이사 및 주요 임원, 핵심 인력의 정보를 입력해주세요. (최대 10명)
+                </p>
+
+                <div style="overflow-x: auto;">
+                    <table class="data-table" id="team-table" data-max-rows="10">
+                        <thead>
+                            <tr>
+                                <th style="width: 40px;">No</th>
+                                <th style="width: 80px;">직위 <span class="required">*</span></th>
+                                <th style="width: 100px;">성명 <span class="required">*</span></th>
+                                <th style="width: 100px;">담당업무</th>
+                                <th>경력/이력</th>
+                                <th style="width: 80px;">비고</th>
+                                <th style="width: 50px;">삭제</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="row-index" style="text-align: center;">1</td>
+                                <td>
+                                    <select name="team[0][position]" class="form-select" required>
+                                        <option value="">선택</option>
+                                        <option value="ceo">대표이사</option>
+                                        <option value="coo">COO</option>
+                                        <option value="cto">CTO</option>
+                                        <option value="cfo">CFO</option>
+                                        <option value="cmo">CMO</option>
+                                        <option value="director">이사</option>
+                                        <option value="manager">팀장</option>
+                                        <option value="lead">리드</option>
+                                        <option value="other">기타</option>
+                                    </select>
+                                </td>
+                                <td><input type="text" name="team[0][name]" class="form-input" placeholder="홍길동" required></td>
+                                <td><input type="text" name="team[0][role]" class="form-input" placeholder="경영총괄"></td>
+                                <td><input type="text" name="team[0][career]" class="form-input" placeholder="前 삼성전자 사업부장 (10년)"></td>
+                                <td><input type="text" name="team[0][note]" class="form-input" placeholder="창업자"></td>
+                                <td style="text-align: center;">
+                                    <button type="button" class="file-preview-remove" onclick="removeTableRow(this)">×</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <button type="button" class="add-row-btn" onclick="addTeamRow()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    구성원 추가
+                </button>
+            </div>
+
+            <!-- 조직도 -->
+            <div class="card">
+                <h3 class="card-title">2. 조직도</h3>
+                <p style="color: var(--gray-500); margin-bottom: 1rem; font-size: 0.9rem;">
+                    조직도 이미지를 업로드하거나 조직 구성을 설명해주세요.
+                </p>
+
+                <div class="form-group">
+                    <label class="form-label">조직도 이미지 (선택)</label>
+                    <label class="file-upload">
+                        <input type="file" id="file-org-chart" name="file_org_chart" accept=".jpg,.png,.pdf" onchange="handleFileUpload(this, 'preview-org-chart')">
+                        <div class="file-upload-icon">🏢</div>
+                        <div class="file-upload-text">클릭하여 조직도 이미지 업로드 (JPG, PNG, PDF)</div>
+                    </label>
+                    <div id="preview-org-chart"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">조직 구성 설명</label>
+                    <textarea name="org_description" class="form-textarea" data-max-length="500"
+                        placeholder="현재 조직 구성과 각 팀의 역할에 대해 설명해주세요.
+예:
+- 경영팀 (2명): 전략 기획, 재무 관리
+- 개발팀 (5명): 서비스 개발 및 운영
+- 마케팅팀 (2명): 고객 획득 및 브랜딩" style="min-height: 120px;"></textarea>
+                </div>
+            </div>
+
+            <!-- 인력 계획 -->
+            <div class="card">
+                <h3 class="card-title">3. 향후 인력 계획 (선택)</h3>
+
+                <div class="form-group">
+                    <label class="form-label">향후 1년간 채용 계획</label>
+                    <textarea name="hiring_plan" class="form-textarea" data-max-length="400"
+                        placeholder="향후 채용 계획이 있다면 작성해주세요.
+예: 개발자 2명, 마케터 1명 채용 예정" style="min-height: 100px;"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">필요 핵심 인력</label>
+                    <textarea name="key_hiring_needs" class="form-textarea" data-max-length="400"
+                        placeholder="현재 가장 필요한 핵심 인력은?
+예: 백엔드 개발 리드, B2B 영업 경험자" style="min-height: 100px;"></textarea>
+                </div>
+            </div>
+        </form>
+
+        <!-- 네비게이션 버튼 -->
+        <div class="nav-buttons">
+            <button class="btn btn-secondary" onclick="goToPrevPage(4)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                이전
+            </button>
+            <button class="btn btn-primary" onclick="goToNextPage(4)">
+                다음
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        function addTeamRow() {
+            const template = `
+                <td class="row-index" style="text-align: center;">{index}</td>
+                <td>
+                    <select name="team[{index}][position]" class="form-select" required>
+                        <option value="">선택</option>
+                        <option value="ceo">대표이사</option>
+                        <option value="coo">COO</option>
+                        <option value="cto">CTO</option>
+                        <option value="cfo">CFO</option>
+                        <option value="cmo">CMO</option>
+                        <option value="director">이사</option>
+                        <option value="manager">팀장</option>
+                        <option value="lead">리드</option>
+                        <option value="other">기타</option>
+                    </select>
+                </td>
+                <td><input type="text" name="team[{index}][name]" class="form-input" placeholder="성명" required></td>
+                <td><input type="text" name="team[{index}][role]" class="form-input" placeholder="담당업무"></td>
+                <td><input type="text" name="team[{index}][career]" class="form-input" placeholder="경력/이력"></td>
+                <td><input type="text" name="team[{index}][note]" class="form-input" placeholder="비고"></td>
+                <td style="text-align: center;">
+                    <button type="button" class="file-preview-remove" onclick="removeTableRow(this)">×</button>
+                </td>
+            `;
+            addTableRow('team-table', template);
+        }
+    </script>
+</body>
+</html>

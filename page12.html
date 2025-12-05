@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMA 2026 - 임팩트</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 진행률 바 -->
+        <div class="progress-bar">
+            <div class="progress-bar-fill" style="width: 100%;"></div>
+        </div>
+
+        <!-- 페이지 인디케이터 -->
+        <div class="page-indicator">
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot completed"></div>
+            <div class="page-dot active"></div>
+        </div>
+
+        <!-- 페이지 헤더 -->
+        <div class="page-header">
+            <h1>Page 12. 임팩트 (선택)</h1>
+            <p>사업의 사회적 임팩트를 설명해주세요</p>
+        </div>
+
+        <form id="page12-form">
+            <!-- Step 1: 임팩트 목표 -->
+            <div class="card">
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                    <span style="background: var(--primary-color); color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 600;">1</span>
+                    <h3 class="card-title" style="margin: 0; border: none; padding: 0;">임팩트 목표</h3>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        이 사업이 성공하면 고객/사회에 어떤 가치가 생기나요?
+                    </label>
+                    <textarea name="impact_goal" class="form-textarea" data-max-length="800"
+                        placeholder="💡 힌트:
+• 누구에게 어떤 변화가 생기나요?
+• 그 변화가 왜 중요한가요?
+• 다른 곳에서 해결하지 못하는 이유는?" style="min-height: 150px;"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        수혜자/고객은 누구인가요?
+                    </label>
+                    <textarea name="beneficiaries" class="form-textarea" data-max-length="400"
+                        placeholder="• 직접 수혜자 (제품/서비스 이용자)
+• 간접 수혜자 (파급 효과를 받는 대상)" style="min-height: 100px;"></textarea>
+                </div>
+            </div>
+
+            <!-- Step 2: 변화이론 -->
+            <div class="card">
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                    <span style="background: var(--primary-color); color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 600;">2</span>
+                    <h3 class="card-title" style="margin: 0; border: none; padding: 0;">변화이론 (Theory of Change)</h3>
+                </div>
+
+                <div class="alert alert-info" style="margin-bottom: 1.5rem;">
+                    <strong>📊 활동 → 산출 → 변화 → 임팩트</strong><br>
+                    우리의 활동이 어떻게 사회적 변화로 이어지는지 단계별로 설명해주세요.
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <strong>활동 (Activity)</strong> - 우리가 하는 일
+                    </label>
+                    <textarea name="toc_activity" class="form-textarea" data-max-length="400"
+                        placeholder="예: 시각장애인을 위한 AI 기반 이동 보조 앱 개발 및 서비스 제공" style="min-height: 80px;"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <strong>산출 (Output)</strong> - 활동의 직접적 결과
+                    </label>
+                    <textarea name="toc_output" class="form-textarea" data-max-length="400"
+                        placeholder="예: 앱 다운로드 10,000건, 일일 활성 사용자 2,000명" style="min-height: 80px;"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <strong>변화 (Outcome)</strong> - 수혜자의 변화
+                    </label>
+                    <textarea name="toc_outcome" class="form-textarea" data-max-length="400"
+                        placeholder="예: 사용자의 독립적 이동 횟수 50% 증가, 이동 관련 불안감 30% 감소" style="min-height: 80px;"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <strong>임팩트 (Impact)</strong> - 사회적 변화
+                    </label>
+                    <textarea name="toc_impact" class="form-textarea" data-max-length="400"
+                        placeholder="예: 시각장애인의 사회 참여 증가, 삶의 질 향상, 사회적 포용 확대" style="min-height: 80px;"></textarea>
+                </div>
+            </div>
+
+            <!-- Step 3: 임팩트 측정 -->
+            <div class="card">
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                    <span style="background: var(--primary-color); color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 600;">3</span>
+                    <h3 class="card-title" style="margin: 0; border: none; padding: 0;">임팩트 측정</h3>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        임팩트를 어떻게 측정하고 있나요? (또는 측정할 계획인가요?)
+                    </label>
+                    <textarea name="impact_measurement" class="form-textarea" data-max-length="600"
+                        placeholder="💡 힌트:
+• 어떤 지표로 측정하나요? (정량/정성)
+• 측정 주기는 어떻게 되나요?
+• 현재까지의 측정 결과는?" style="min-height: 120px;"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        Lock-step: 매출 성장 = 임팩트 확대?
+                    </label>
+                    <textarea name="lockstep" class="form-textarea" data-max-length="400"
+                        placeholder="매출이 증가하면 임팩트도 비례해서 증가하나요?
+그 관계를 설명해주세요." style="min-height: 80px;"></textarea>
+                    <p class="form-hint">💡 예: 매출 2배 → 수혜자 2배 → 임팩트 2배</p>
+                </div>
+            </div>
+
+            <!-- 제출 확인 -->
+            <div class="card" style="background: linear-gradient(135deg, #dcfce7 0%, #d1fae5 100%);">
+                <h3 class="card-title" style="border-bottom: none; padding-bottom: 0;">
+                    ✅ 지원서 작성 완료
+                </h3>
+                <p style="color: var(--gray-700); margin: 1rem 0;">
+                    모든 페이지 작성이 완료되었습니다. 제출 전 내용을 다시 한번 확인해주세요.
+                </p>
+                <ul style="color: var(--gray-500); font-size: 0.9rem; margin-left: 1rem; margin-bottom: 1rem;">
+                    <li>• 필수 항목이 모두 입력되었는지 확인</li>
+                    <li>• 필수 서류가 모두 첨부되었는지 확인</li>
+                    <li>• 연락처 정보가 정확한지 확인</li>
+                </ul>
+
+                <div class="alert alert-warning">
+                    <strong>⚠️ 주의</strong><br>
+                    제출 후에는 수정이 제한될 수 있습니다. 신중하게 검토 후 제출해주세요.
+                </div>
+            </div>
+        </form>
+
+        <!-- 네비게이션 버튼 -->
+        <div class="nav-buttons">
+            <button class="btn btn-secondary" onclick="goToPrevPage(12)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                이전
+            </button>
+            <button class="btn btn-primary btn-lg" onclick="submitApplication()" style="background: var(--success-color);">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                지원서 제출
+            </button>
+        </div>
+    </div>
+
+    <!-- 제출 완료 모달 -->
+    <div class="modal-overlay" id="submit-modal">
+        <div class="modal-content" style="text-align: center;">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+            <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem;">
+                지원서 제출 완료!
+            </h3>
+            <p style="color: var(--gray-500); margin-bottom: 1.5rem;">
+                EMA 2026 지원서가 성공적으로 제출되었습니다.<br>
+                검토 후 담당자가 연락드리겠습니다.
+            </p>
+            <div style="background-color: var(--gray-100); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                <p style="font-size: 0.9rem; color: var(--gray-500);">접수번호</p>
+                <p style="font-size: 1.25rem; font-weight: 600;" id="submission-id">EMA-2026-XXXX</p>
+            </div>
+            <button class="btn btn-primary btn-lg" onclick="window.location.href='index.html'">
+                처음으로 돌아가기
+            </button>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        function submitApplication() {
+            // 최종 저장
+            savePageData(12);
+
+            if (confirm('지원서를 제출하시겠습니까?')) {
+                // 접수번호 생성 (데모용)
+                const submissionId = 'EMA-2026-' + Math.random().toString(36).substr(2, 4).toUpperCase();
+                document.getElementById('submission-id').textContent = submissionId;
+
+                // 제출 모달 표시
+                openModal('submit-modal');
+
+                // 실제로는 서버로 데이터 전송
+                console.log('Submitted data:', loadFormData());
+            }
+        }
+    </script>
+</body>
+</html>
